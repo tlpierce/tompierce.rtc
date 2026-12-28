@@ -1,0 +1,36 @@
+(ns tompierce.tuples-test
+  (:require [tompierce.tuples :as sut]
+            [clojure.test :as t]))
+
+(t/deftest tuples-test
+  (t/testing "A tuple with w=1.0 is a point"
+    (let [tuple (sut/tuple 4.3 -4.2 3.1 1.0)]
+      (t/is (= (:x tuple) 4.3))
+      (t/is (= (:y tuple) -4.2))
+      (t/is (= (:z tuple) 3.1))
+      (t/is (= (:w tuple) 1.0))
+      (t/is (sut/is-point tuple))
+      (t/is (not (sut/is-vector tuple)))))
+
+  (t/testing "A tuple with w=0.0 is a vector"
+    (let [tuple (sut/tuple 4.3 -4.2 3.1 0.0)]
+      (t/is (= (:x tuple) 4.3))
+      (t/is (= (:y tuple) -4.2))
+      (t/is (= (:z tuple) 3.1))
+      (t/is (= (:w tuple) 0.0))
+      (t/is (not (sut/is-point tuple)))
+      (t/is (sut/is-vector tuple))))
+
+  (t/testing "point creates a point"
+    (let [point (sut/point 4 -4 3)]
+      (t/is (= (:x point) 4.0))
+      (t/is (= (:y point) -4.0))
+      (t/is (= (:z point) 3.0))
+      (t/is (= (:w point) 1.0))))
+
+(t/testing "point creates a tvector"
+    (let [thevector (sut/tvector 4 -4 3)]
+      (t/is (= (:x thevector) 4.0))
+      (t/is (= (:y thevector) -4.0))
+      (t/is (= (:z thevector) 3.0))
+      (t/is (= (:w thevector) 0.0)))))
