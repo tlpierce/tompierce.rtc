@@ -58,4 +58,12 @@
   (t/testing "subtracting 2 vectors"
     (let [t1 (sut/tvector 3 2 1)
           t2 (sut/tvector 5 6 7)]
-      (t/is (sut/tuple= (sut/tuple- t1 t2) (sut/tvector -2 -4 -6))))))
+      (t/is (sut/tuple= (sut/tuple- t1 t2) (sut/tvector -2 -4 -6)))))
+
+  (t/testing "subtracting a vector from the zero vector"
+    (let [t1 (sut/tvector 0 0 0)
+          t2 (sut/tvector 1 -2 3)]
+      (t/is (sut/tuple= (sut/tuple- t1 t2) (sut/tvector -1 2 -3)))))
+
+  (t/testing "negating a tuple"
+    (t/is (sut/tuple= (sut/tuple-negate (sut/tuple 1 -2 3 -4)) (sut/tuple -1 2 -3 4)))))

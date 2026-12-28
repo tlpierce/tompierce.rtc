@@ -37,3 +37,6 @@
    (- (:y t1) (:y t2))
    (- (:z t1) (:z t2))
    (- (:w t1) (:w t2))))
+
+(defn tuple-negate [t]
+  (tuple- (tuple 0 0 0 0) t))
