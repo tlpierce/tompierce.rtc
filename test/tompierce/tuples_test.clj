@@ -43,4 +43,19 @@
   (t/testing "adding 2 tuples"
     (let [t1 (sut/tuple 3 -2 5 1)
           t2 (sut/tuple -2 3 1 0)]
-      (t/is (sut/tuple= (sut/tuple+ t1 t2) (sut/tuple 1 1 6 1))))))
+      (t/is (sut/tuple= (sut/tuple+ t1 t2) (sut/tuple 1 1 6 1)))))
+
+  (t/testing "subtracting 2 points"
+    (let [t1 (sut/point 3 2 1)
+          t2 (sut/point 5 6 7)]
+      (t/is (sut/tuple= (sut/tuple- t1 t2) (sut/tvector -2 -4 -6)))))
+
+  (t/testing "subtracting a vector from a point"
+    (let [t1 (sut/point 3 2 1)
+          t2 (sut/tvector 5 6 7)]
+      (t/is (sut/tuple= (sut/tuple- t1 t2) (sut/point -2 -4 -6)))))
+
+  (t/testing "subtracting 2 vectors"
+    (let [t1 (sut/tvector 3 2 1)
+          t2 (sut/tvector 5 6 7)]
+      (t/is (sut/tuple= (sut/tuple- t1 t2) (sut/tvector -2 -4 -6))))))
