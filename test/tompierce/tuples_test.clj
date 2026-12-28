@@ -38,4 +38,9 @@
   (t/testing "tuple equality"
     (let [t1 (sut/point 1 2 3)
           t2 (sut/tuple 1.0 2.0 3.0 1.0)]
-      (t/is (sut/tuple-equal t1 t2)))))
+      (t/is (sut/tuple= t1 t2))))
+
+  (t/testing "adding 2 tuples"
+    (let [t1 (sut/tuple 3 -2 5 1)
+          t2 (sut/tuple -2 3 1 0)]
+      (t/is (sut/tuple= (sut/tuple+ t1 t2) (sut/tuple 1 1 6 1))))))
