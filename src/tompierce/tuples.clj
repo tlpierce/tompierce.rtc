@@ -16,3 +16,10 @@
 
 (defn tvector [x y z]
   (tuple x y z 0.0))
+
+(defn tuple-equal [t1 t2]
+  (and
+   (approx= (:x t1) (:x t2))
+   (approx= (:y t1) (:y t2))
+   (approx= (:z t1) (:z t2))
+   (approx= (:w t1) (:w t2))))

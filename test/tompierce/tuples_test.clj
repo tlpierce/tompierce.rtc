@@ -28,9 +28,14 @@
       (t/is (= (:z point) 3.0))
       (t/is (= (:w point) 1.0))))
 
-(t/testing "point creates a tvector"
+  (t/testing "point creates a tvector"
     (let [thevector (sut/tvector 4 -4 3)]
       (t/is (= (:x thevector) 4.0))
       (t/is (= (:y thevector) -4.0))
       (t/is (= (:z thevector) 3.0))
-      (t/is (= (:w thevector) 0.0)))))
+      (t/is (= (:w thevector) 0.0))))
+
+  (t/testing "tuple equality"
+    (let [t1 (sut/point 1 2 3)
+          t2 (sut/tuple 1.0 2.0 3.0 1.0)]
+      (t/is (sut/tuple-equal t1 t2)))))
