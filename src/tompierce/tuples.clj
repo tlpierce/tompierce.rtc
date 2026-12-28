@@ -40,3 +40,17 @@
 
 (defn tuple-negate [t]
   (tuple- (tuple 0 0 0 0) t))
+
+(defn tuple* [t ^double scalar]
+  (tuple
+   (* (:x t) scalar)
+   (* (:y t) scalar)
+   (* (:z t) scalar)
+   (* (:w t) scalar)))
+
+(defn tuple-div [t ^double scalar]
+  (tuple
+   (/ (:x t) scalar)
+   (/ (:y t) scalar)
+   (/ (:z t) scalar)
+   (/ (:w t) scalar)))

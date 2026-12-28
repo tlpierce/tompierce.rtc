@@ -66,4 +66,20 @@
       (t/is (sut/tuple= (sut/tuple- t1 t2) (sut/tvector -1 2 -3)))))
 
   (t/testing "negating a tuple"
-    (t/is (sut/tuple= (sut/tuple-negate (sut/tuple 1 -2 3 -4)) (sut/tuple -1 2 -3 4)))))
+    (t/is (sut/tuple= (sut/tuple-negate (sut/tuple 1 -2 3 -4))
+                      (sut/tuple -1 2 -3 4))))
+
+  (t/testing "multiplying a tuple by a scalar"
+    (t/is (sut/tuple=
+           (sut/tuple* (sut/tuple 1 -2 3 -4) 3.5)
+           (sut/tuple 3.5 -7 10.5 -14))))
+
+(t/testing "multiplying a tuple by a fraction"
+    (t/is (sut/tuple=
+           (sut/tuple* (sut/tuple 1 -2 3 -4) 0.5)
+           (sut/tuple 0.5 -1 1.5 -2))))
+
+  (t/testing "Dividing a tuple by a scalar"
+    (t/is (sut/tuple=
+           (sut/tuple-div (sut/tuple 1 -2 3 -4) 2)
+           (sut/tuple 0.5 -1 1.5 -2)))))
